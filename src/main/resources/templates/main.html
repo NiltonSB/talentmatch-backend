@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TalentMatch – Panel de Selección</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Barra superior */
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar-subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .navbar-user {
+            font-size: 14px;
+        }
+
+        /* Layout general */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Panel lateral de filtros */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #d0d7de;
+            font-size: 14px;
+        }
+
+        .btn-filter {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #3498db;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-filter:hover {
+            background: #2980b9;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Sección de candidatos */
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e1e4e8;
+        }
+
+        .candidate-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .tenant {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .skills {
+            margin-bottom: 10px;
+        }
+
+        .skill-tag {
+            background: #3498db;
+            color: white;
+            padding: 4px 10px;
+            margin-right: 6px;
+            margin-bottom: 4px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 12px;
+        }
+
+        .info-list p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .badge-estado {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: white;
+            background: #8e44ad;
+            margin-top: 5px;
+        }
+
+        .btn-ver-detalle {
+            margin-top: 10px;
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            border: 1px solid #3498db;
+            color: #3498db;
+            background: white;
+            cursor: pointer;
+        }
+
+        .btn-ver-detalle:hover {
+            background: #ecf6fc;
+        }
+
+        /* Tabla de entrevistas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #ecf0f1;
+            text-align: left;
+        }
+
+        th {
+            background: #f4f6f9;
+            font-weight: bold;
+        }
+
+        .badge-online {
+            background: #27ae60;
+            color: white;
+            padding: 3px 8px;
+            font-size: 11px;
+            border-radius: 12px;
+        }
+
+        .badge-pendiente {
+            background: #f39c12;
+            color: white;
+            padding: 3px 8px;
+            font-size: 11px;
+            border-radius: 12px;
+        }
+
+        /* Sección reportes */
+        .report-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f9fafb;
+            border: 1px dashed #d0d7de;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .btn-generar-reporte {
+            margin-top: 10px;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+            border: none;
+            background: #16a085;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-generar-reporte:hover {
+            background: #13856b;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Barra superior -->
+<div class="navbar">
+    <div>
+        <div class="navbar-title">TalentMatch</div>
+        <div class="navbar-subtitle">Plataforma SaaS de selección de talento</div>
+    </div>
+    <div class="navbar-user">
+        Empresa: <strong>empresaA</strong> | Usuario: reclutador@empresaA.com
+    </div>
+</div>
+
+<!-- Layout principal -->
+<div class="layout">
+
+    <!-- Panel lateral de filtros -->
+    <aside class="sidebar">
+        <h2>Filtros de búsqueda</h2>
+
+        <div class="filter-group">
+            <label for="habilidad">Habilidad</label>
+            <select id="habilidad">
+                <option>Java</option>
+                <option>Python</option>
+                <option>SQL</option>
+                <option>JavaScript</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="puntaje">Puntaje mínimo de prueba</label>
+            <input type="number" id="puntaje" placeholder="Ej: 80">
+        </div>
+
+        <div class="filter-group">
+            <label for="experiencia">Años de experiencia mínima</label>
+            <input type="number" id="experiencia" placeholder="Ej: 2">
+        </div>
+
+        <div class="filter-group">
+            <label for="tenant">Empresa (tenant)</label>
+            <select id="tenant">
+                <option>empresaA</option>
+                <option>empresaB</option>
+                <option>empresaC</option>
+            </select>
+        </div>
+
+        <button class="btn-filter">Aplicar filtros</button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+        <!-- Sección candidatos -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Candidatos filtrados</h2>
+                    <p class="section-subtitle">Resultados según habilidad, puntaje y experiencia seleccionados.</p>
+                </div>
+            </div>
+
+            <div class="candidates-grid">
+                <!-- Candidato 1 -->
+                <div class="card">
+                    <div class="candidate-name">Ana Gómez</div>
+                    <div class="tenant">Empresa: empresaA</div>
+
+                    <div class="skills">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+
+                    <div class="info-list">
+                        <p><strong>Puntaje de prueba:</strong> <span class="score">85</span></p>
+                        <p><strong>Años de experiencia:</strong> 3</p>
+                        <p><strong>Estado:</strong> <span class="badge-estado">Preseleccionada</span></p>
+                    </div>
+
+                    <button class="btn-ver-detalle">Ver detalle</button>
+                </div>
+
+                <!-- Candidato 2 -->
+                <div class="card">
+                    <div class="candidate-name">Luis Fernández</div>
+                    <div class="tenant">Empresa: empresaA</div>
+
+                    <div class="skills">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+
+                    <div class="info-list">
+                        <p><strong>Puntaje de prueba:</strong> <span class="score">90</span></p>
+                        <p><strong>Años de experiencia:</strong> 5</p>
+                        <p><strong>Estado:</strong> <span class="badge-estado">En entrevista</span></p>
+                    </div>
+
+                    <button class="btn-ver-detalle">Ver detalle</button>
+                </div>
+
+                <!-- Candidato 3 -->
+                <div class="card">
+                    <div class="candidate-name">Sara López</div>
+                    <div class="tenant">Empresa: empresaA</div>
+
+                    <div class="skills">
+                        <span class="skill-tag">Java</span>
+                    </div>
+
+                    <div class="info-list">
+                        <p><strong>Puntaje de prueba:</strong> <span class="score">70</span></p>
+                        <p><strong>Años de experiencia:</strong> 1</p>
+                        <p><strong>Estado:</strong> <span class="badge-estado">En evaluación</span></p>
+                    </div>
+
+                    <button class="btn-ver-detalle">Ver detalle</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección entrevistas -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Próximas entrevistas por videollamada</h2>
+                    <p class="section-subtitle">Agenda coordinada a través de la plataforma.</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Candidato</th>
+                    <th>Empresa</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Ana Gómez</td>
+                    <td>empresaA</td>
+                    <td>22/11/2025</td>
+                    <td>10:00 a.m.</td>
+                    <td><span class="badge-online">Confirmada</span></td>
+                </tr>
+                <tr>
+                    <td>Luis Fernández</td>
+                    <td>empresaA</td>
+                    <td>23/11/2025</td>
+                    <td>3:00 p.m.</td>
+                    <td><span class="badge-pendiente">Pendiente</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección reportes -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Reportes de selección</h2>
+                    <p class="section-subtitle">Resumen de resultados para compartir con el área de RRHH.</p>
+                </div>
+            </div>
+
+            <div class="report-box">
+                <p><strong>Reporte actual:</strong> Proceso Java Developer – empresaA</p>
+                <p>Incluye ranking de candidatos, puntajes de pruebas técnicas, experiencia, estado de entrevistas y recomendación final.</p>
+            </div>
+
+            <button class="btn-generar-reporte">Generar reporte en PDF</button>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
